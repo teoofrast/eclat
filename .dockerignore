@@ -1,0 +1,21 @@
+# Сейчас образы собираются из ./backend и ./frontend (см. compose.yaml), и там свои
+# .dockerignore. Этот файл страхует на случай сборки из корня проекта:
+# секреты, данные и исходники фото не должны попасть в образ.
+.env
+.env.*
+!.env.example
+.git/
+.gitignore
+.claude/
+.vscode/
+.idea/
+
+images/
+README.md
+compose*.yaml
+**/Dockerfile
+**/.dockerignore
+
+backend/data/
+frontend/node_modules/
+frontend/dist/

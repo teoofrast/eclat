@@ -1,0 +1,16 @@
+# Режим разработки фронта: Vite с hot reload вместо nginx.
+#   docker compose -f compose.yaml -f compose.dev.yaml up --build
+# Сайт: http://localhost:5173
+services:
+  frontend:
+    build:
+      target: dev
+    environment:
+      BACKEND_URL: http://backend:8080
+      VITE_POLLING: "1"
+    ports: !override
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      # node_modules берём из образа, а не с хоста.
+      - /app/node_modules

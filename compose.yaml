@@ -1,0 +1,30 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?задайте ADMIN_EMAIL в файле .env}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?задайте ADMIN_PASSWORD в файле .env}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    volumes:
+      - eclat-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      target: prod
+    ports:
+      - "${PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  # База SQLite и загруженные фото товаров.
+  eclat-data:
